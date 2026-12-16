@@ -9,7 +9,7 @@ jobs:
   build:
     name: Build, lint, and test on latest Bun
 
-    if: startsWith(github.head_ref, 'renovate/')
+    if: github.event.pull_request.merged == true && startsWith(github.head_ref, 'renovate/')
     runs-on: ubuntu-latest
 
     steps:
